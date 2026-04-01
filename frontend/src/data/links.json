@@ -1,0 +1,210 @@
+{
+    "admin": [
+
+        {
+            "id": 1,
+            "name": "dashboard.sidebar.dashboard",
+            "active": true,
+            "to": "pages.dashboard.admin",
+            "icon": {
+                "enabled": "solar:home-smile-bold",
+                "disabled": "solar:home-smile-bold-duotone"
+            }
+        },
+
+        {
+            "id": 2,
+            "name": "dashboard.sidebar.orders",
+            "active": true,
+            "to": "pages.admin.orders",
+            "icon": {
+                "enabled": "solar:ticket-sale-bold",
+                "disabled": "solar:ticket-sale-bold-duotone"
+            }
+        },
+
+        {
+            "id": 3,
+            "name": "dashboard.sidebar.shops",
+            "active": false,
+            "to": "shops",
+            "icon": {
+                "enabled": "solar:shop-bold",
+                "disabled": "solar:shop-bold-duotone"
+            }
+        },
+
+        {
+            "id": 4,
+            "name": "dashboard.sidebar.products",
+            "active": true,
+            "to": "pages.admin.products",
+            "icon": {
+                "enabled": "solar:box-bold",
+                "disabled": "solar:box-bold-duotone"
+            }
+        },
+
+        {
+            "id": 4,
+            "name": "dashboard.sidebar.sourcings",
+            "active": true,
+            "to": "pages.admin.sourcings",
+            "icon": {
+                "enabled": "solar:routing-2-bold",
+                "disabled": "solar:routing-2-bold-duotone"
+            }
+        },
+
+        {
+            "id": 4,
+            "name": "dashboard.sidebar.ads",
+            "active": true,
+            "to": "pages.admin.ads",
+            "icon": {
+                "enabled": "solar:chart-2-bold",
+                "disabled": "solar:chart-2-bold-duotone"
+            }
+        },
+
+        {
+            "id": 5,
+            "name": "dashboard.sidebar.users",
+            "active": true,
+            "to": "pages.admin.users",
+            "icon": {
+                "enabled": "solar:users-group-rounded-bold",
+                "disabled": "solar:users-group-rounded-bold-duotone"
+            }
+        },
+
+        {
+            "id": 6,
+            "name": "dashboard.sidebar.sheets",
+            "active": true,
+            "to": "pages.admin.sheets",
+            "icon": {
+                "enabled": "solar:layers-minimalistic-bold",
+                "disabled": "solar:layers-minimalistic-bold-duotone"
+            }
+        },
+
+
+        {
+            "id": 7,
+            "name": "dashboard.sidebar.settings",
+            "active": true,
+            "to": "pages.admin.settings",
+            "icon": {
+                "enabled": "solar:settings-bold",
+                "disabled": "solar:settings-bold-duotone"
+            }
+        }
+    ],
+
+    "agent": [
+
+        {
+            "id": 1,
+            "name": "dashboard.sidebar.dashboard",
+            "active": true,
+            "to": "pages.dashboard.agent",
+            "icon": {
+                "enabled": "solar:home-smile-bold",
+                "disabled": "solar:home-smile-bold-duotone"
+            }
+        },
+
+        {
+            "id": 2,
+            "name": "dashboard.sidebar.confirm-orders",
+            "active": true,
+            "to": "pages.agent.confirm-orders",
+            "icon": {
+                "enabled": "solar:call-medicine-rounded-bold",
+                "disabled": "solar:call-medicine-rounded-bold-duotone"
+            }
+        },
+
+        {
+            "id": 3,
+            "name": "dashboard.sidebar.my-orders",
+            "active": true,
+            "to": "pages.agent.my-orders",
+            "icon": {
+                "enabled": "solar:checklist-minimalistic-bold",
+                "disabled": "solar:checklist-minimalistic-bold-duotone"
+            }
+        }
+    ],
+
+    "followup": [
+        {
+            "id": 1,
+            "name": "dashboard.sidebar.dashboard",
+            "active": true,
+            "to": "pages.dashboard.followup",
+            "icon": {
+                "enabled": "solar:home-smile-bold",
+                "disabled": "solar:home-smile-bold-duotone"
+            }
+        },
+
+        {
+            "id": 3,
+            "name": "dashboard.sidebar.my-orders",
+            "active": true,
+            "to": "pages.followup.my-orders",
+            "icon": {
+                "enabled": "solar:checklist-minimalistic-bold",
+                "disabled": "solar:checklist-minimalistic-bold-duotone"
+            }
+        }
+    ],
+
+    "marketer": [
+        {
+            "id": 1,
+            "name": "dashboard.sidebar.dashboard",
+            "active": true,
+            "to": "pages.dashboard.marketer",
+            "icon": {
+                "enabled": "solar:home-smile-bold",
+                "disabled": "solar:home-smile-bold-duotone"
+            }
+        },
+        {
+            "id": 2,
+            "name": "dashboard.sidebar.ads",
+            "active": true,
+            "to": "pages.marketer.ads",
+            "icon": {
+                "enabled": "solar:chart-2-bold",
+                "disabled": "solar:chart-2-bold-duotone"
+            }
+        }
+    ],
+
+    "followup-manager": [
+        {
+            "id": 1,
+            "name": "dashboard.sidebar.dashboard",
+            "active": true,
+            "to": "pages.dashboard.followup-manager",
+            "icon": {
+                "enabled": "solar:home-smile-bold",
+                "disabled": "solar:home-smile-bold-duotone"
+            }
+        },
+        {
+            "id": 2,
+            "name": "dashboard.sidebar.orders",
+            "active": true,
+            "to": "pages.followup-manager.orders",
+            "icon": {
+                "enabled": "solar:ticket-sale-bold",
+                "disabled": "solar:ticket-sale-bold-duotone"
+            }
+        }
+    ]
+}

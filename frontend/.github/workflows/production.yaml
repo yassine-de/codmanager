@@ -1,0 +1,30 @@
+name: 🚀 Deploy to production
+
+on:
+  push:
+    branches:
+      - production
+
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v3
+
+    - name: Use Node.js 16
+      uses: actions/setup-node@v2
+      with:
+        node-version: '16'
+      
+    - name: 📂 Sync files
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server: ${{ secrets.HOSTINGER_PRODUCTION_SERVER_IP }}
+        username: ${{ secrets.HOSTINGER_PRODUCTION_USERNAME }}
+        port: 21
+        password: ${{ secrets.HOSTINGER_PRODUCTION_PASSWORD }}
+        local-dir: ./dist/
+        server-dir: ./app/
+        

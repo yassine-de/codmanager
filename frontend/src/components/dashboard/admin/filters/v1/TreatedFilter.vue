@@ -1,0 +1,141 @@
+<template>
+    <div class="tw-relative tw-z-10" ref="container">
+        <button @click="visible = !visible"
+            :class="[visible && '!tw-border-b']"
+            class="tw-p-1.5 ltr:tw-pr-3 rtl:tw-pl-3 tw-cursor-pointer hover:tw-bg-gray-50 tw-duration-200 tw-border-b-2 tw-bg-white tw-rounded tw-border tw-border-solid tw-border-gray-300 tw-shadow-smx tw-h-[32px] tw-flex tw-items-center">
+            <div v-if="false" class="tw-flex tw-items-center tw-gap-2">
+                <icon icon="solar:calendar-linear" class="tw-text-lgx tw-text-gray-400" />
+                <p class="tw-text-xs tw-text-gray-700">Mar 20</p>
+                <icon icon="solar:arrow-right-line-duotone" class="tw-text-lg tw-text-gray-400" />
+                <p class="tw-text-xs tw-text-gray-700">Mar 25</p>
+            </div>
+
+            <div class="tw-flex tw-items-center tw-gap-2">
+                <icon icon="solar:calendar-linear" class="tw-text-lgx tw-text-gray-400" />
+                <p class="tw-text-xs tw-text-gray-700 tw-flex tw-items-center tw-gap-1">
+                    <span>{{ $t('common.treated_at') }}:</span>
+                    <span>{{ $t(selected.label) }}</span>
+                </p>
+            </div>
+        </button>
+
+
+        <transition class="tw-duration-200" enter-from-class="tw-translate-y-[10px]  tw-opacity-0"
+            leave-to-class="tw-translate-y-[10px]  tw-opacity-0">
+            <div v-if="visible" class="tw-duration-100">
+                <div
+                    class="tw-absolute tw-top-[calc(100%+5px)] ltr:tw-left-0 rtl:tw-right-0 tw-flex tw-flex-col tw-w-[400px] tw-h-[100px]x tw-bg-white tw-rounded tw-border tw-border-solid tw-border-gray-300 tw-shadow-md">
+                    <div class="tw-flex-1">
+                        <div class="tw-flex tw-gap-2 tw-flex-wrap tw-p-2">
+                            <div v-for="option in options" :key="option.label" role="button" @click="onCustomDateClick(option)"
+                                :class="[selected.key == option.key && '!tw-bg-primary-500 !tw-text-white !tw-border-primary-300']"
+                                class="tw-h-[25px] tw-text-xs tw-px-2 hover:tw-bg-primary-50 tw-duration-200 hover:tw-border-primary-200 tw-rounded-sm tw-border tw-border-solid tw-border-gray-200 tw-w-fit tw-text-gray-500 tw-font-medium tw-flex tw-items-center">
+                                {{ $t(option.label) }}</div>
+                        </div>
+
+                        <div class="tw-mt-2x tw-p-2 tw-bg-red-300x tw-flex tw-items-center tw-gap-1">
+
+                            <a-datepicker v-model="dates.from" :placeholder="$t('common.choose-date')"
+                                :position="$i18n.locale == 'ar' ? 'right' : 'left'"
+                                input-class="!tw-h-[36px] !tw-text-xs" :lang="$i18n.locale"></a-datepicker>
+
+                            <icon :icon="$i18n.locale == 'ar' ? 'solar:arrow-left-line-duotone' : 'solar:arrow-right-line-duotone'" class="tw-text-lg tw-text-gray-400" />
+
+                            <a-datepicker v-model="dates.to" :placeholder="$t('common.choose-date')"
+                                :position="$i18n.locale == 'ar' ? 'right' : 'left'"
+                                input-class="!tw-h-[36px] !tw-text-xs" :lang="$i18n.locale"></a-datepicker>
+                        </div>
+                    </div>
+                    <div
+                        class="tw-p-2 tw-border-t tw-border-solid tw-border-gray-200 tw-flex tw-items-center tw-justify-end tw-gap-2">
+                        <a-button  @click="visible = false" intent="text" class="!tw-w-[80px] !tw-h-[30px] !tw-min-h-0 tw-text-xs">{{
+                            $t('buttons.cancel') }}</a-button>
+                        <a-button @click="onFilter" class="!tw-w-[80px] !tw-h-[30px] !tw-min-h-0 tw-text-xs">{{ $t('buttons.filter')
+                            }}</a-button>
+                    </div>
+                </div>
+            </div>
+        </transition>
+
+    </div>
+</template>
+
+<script setup>
+import moment from 'moment';
+import { ref, computed, inject, watch } from 'vue';
+import { onClickOutside } from '@vueuse/core';
+
+
+const container = ref(null);
+onClickOutside(container, () => visible.value = false);
+const filter = inject('filter')
+const filters = inject('filters')
+const today = moment();
+
+const dates = ref({
+    from: null,
+    to: null
+})
+
+watch(() => dates.value, (v) => {
+    filters.value.treated_at = v;
+}, { deep: true })
+
+const visible = ref(false);
+const options = computed(() => [
+    {
+        label: 'common.lifetime',
+        key: 'lifetime',
+        value: {
+            from: null,
+            to: null
+        }
+    },
+    {
+        label: 'common.today',
+        key: 'today',
+        value: {
+            from: today.format('YYYY-MM-DD'),
+            to: today.format('YYYY-MM-DD')
+        }
+    },
+    {
+        label: 'common.yesterday',
+        key: 'yesterday',
+        value: {
+            from: today.clone().subtract(1, 'days').format('YYYY-MM-DD'),
+            to: today.clone().subtract(1, 'days').format('YYYY-MM-DD')
+        }
+    },
+    {
+        label: 'common.last-seven-days',
+        key: 'last-seven-days',
+        value: {
+            from: today.clone().subtract(7, 'days').format('YYYY-MM-DD'),
+            to: today.format('YYYY-MM-DD')
+        }
+    },
+    {
+        label: 'common.this-month',
+        key: 'this-month',
+        value: {
+            from: today.clone().startOf('month').format('YYYY-MM-DD'),
+            to: today.clone().endOf('month').format('YYYY-MM-DD')
+        }
+    },
+]);
+const selected = ref(options.value[0]);
+
+const onCustomDateClick = option => {
+    selected.value = option
+    dates.value = option.value;
+}
+
+const onFilter = () => {
+    filter();
+    visible.value = false;
+}
+
+</script>
+
+<style></style>
